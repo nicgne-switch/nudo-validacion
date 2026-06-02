@@ -1,0 +1,16 @@
+.DS_Store
+*.webm
+*.m4a
+nudo-entrevista-*.json
+nudo-estudiantes-*.json
+nudo-padres-*.json
+nudo-orientadores-*.json
+respuestas/
+
+# Material pesado / no parte del sistema de validación
+web/
+EDITABLES PPTX y DOCS IMAG/
+*.zip
+*.pptx
+*.docx
+*.pdf

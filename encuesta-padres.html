@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nudo · Encuesta a padres y acudientes</title>
+<link rel="stylesheet" href="encuesta-styles.css">
+</head>
+<body>
+<div id="topbar"><div class="bar"><div id="prog"></div></div><span id="count"></span></div>
+
+<div class="wrap">
+  <div class="brand" style="margin-top:8px"><span class="knot">∞</span> <span id="s-title"></span></div>
+  <div id="s-sub"></div>
+
+  <section id="intro">
+    <h1 id="i-title"></h1>
+    <div id="i-body"></div>
+    <span class="itime">⏱ <span id="i-time"></span></span>
+    <div class="trust">
+      Es una <b>investigación anónima</b>, no una venta. Queremos entender cómo viven <b>ustedes como familia</b> el proceso de orientación vocacional de su hijo/a.
+      Sus respuestas se analizan de forma agregada.
+    </div>
+    <button class="btn accent big" id="btnStart">Empezar →</button>
+  </section>
+
+  <section id="survey" style="display:none"></section>
+
+  <section id="done">
+    <div class="big-emoji">🤝</div>
+    <h2>¡Gracias por su tiempo!</h2>
+    <p>Su perspectiva nos ayuda a entender mejor cómo acompañar a los estudiantes sin perder de vista que el protagonista es su hijo/a.</p>
+    <div class="actions">
+      <button class="btn accent big" onclick="newResponse()">Responder de nuevo</button>
+      <button class="btn ghost" onclick="exportAll()">⬇ Exportar respuestas de este dispositivo</button>
+    </div>
+  </section>
+</div>
+
+<script>
+window.NUDO_SURVEY = {
+  id: "padres",
+  title: "Nudo",
+  subtitle: "Encuesta a padres y acudientes",
+  accent: "#2f9e8f",
+  intro: {
+    title: "El futuro de su hijo/a:<br>¿cómo lo viven en casa?",
+    body: "Estamos investigando cómo las familias acompañan la decisión de qué estudiar. No vendemos nada — queremos entender el proceso desde su lugar.",
+    time: "3 minutos"
+  },
+  questions: [
+    { id:"grado_hijo", type:"single", context:"Su hijo/a",
+      title:"¿En qué grado está su hijo/a?",
+      options:["8°","9°","10°","11°","Más de un hijo en bachillerato"] },
+
+    { id:"preocupacion", type:"scale", context:"Cómo lo viven",
+      title:"¿Qué tanto les preocupa, como familia, la decisión vocacional de su hijo/a?",
+      min:1,max:5, minLabel:"Nada", maxLabel:"Mucho" },
+
+    { id:"claridad_hijo", type:"single", context:"Cómo lo viven",
+      title:"Desde lo que usted percibe, ¿qué tan claro tiene su hijo/a lo que quiere estudiar?",
+      options:[
+        "Está bastante perdido/a",
+        "Tiene algunas ideas sueltas",
+        "Tiene una idea pero duda",
+        "Lo tiene bastante claro"
+      ]},
+
+    { id:"conversaciones", type:"single", context:"En casa",
+      title:"¿Cómo suelen ser las conversaciones sobre el futuro con su hijo/a?",
+      options:[
+        "Tensas o difíciles",
+        "Le cuesta abrirse conmigo",
+        "Fluidas, hablamos bien",
+        "Casi no hablamos del tema"
+      ]},
+
+    { id:"tension_opiniones", type:"scale", context:"En casa",
+      title:"¿Qué tanta tensión hay entre lo que su hijo/a quiere y lo que ustedes (o la familia) creen mejor?",
+      min:1,max:5, minLabel:"Ninguna", maxLabel:"Bastante" },
+
+    { id:"intentos_familia", type:"multi", context:"Lo que han intentado",
+      title:"¿Qué han hecho para ayudar a su hijo/a a decidir? Marque todo lo que aplique.",
+      options:[
+        "Pagamos/hicimos un test vocacional",
+        "Lo llevamos a charlas o ferias universitarias",
+        "Hablamos con el orientador del colegio",
+        "Contratamos asesoría externa",
+        "Le buscamos contacto con profesionales",
+        "Lo dejamos explorar por su cuenta",
+        "No sabemos bien cómo ayudar"
+      ]},
+
+    { id:"pago_previo", type:"single", context:"Lo que han intentado",
+      title:"¿Han pagado por algún servicio de orientación vocacional?",
+      options:[
+        "Sí, y valió la pena",
+        "Sí, pero no nos convenció",
+        "No, pero lo consideraríamos",
+        "No, y no lo veo necesario"
+      ]},
+
+    { id:"confianza_sistema", type:"single", context:"El sistema actual",
+      title:"¿Qué tanto confían en que el colegio prepara a su hijo/a para esta decisión?",
+      options:[
+        "Confío plenamente",
+        "Ayuda, pero no es suficiente",
+        "Hace muy poco al respecto",
+        "No es responsabilidad del colegio"
+      ]},
+
+    { id:"mayor_miedo", type:"single", context:"Lo que más pesa",
+      title:"¿Cuál es su mayor miedo respecto a la decisión de su hijo/a?",
+      options:[
+        "Que elija mal y pierda tiempo/dinero",
+        "Que elija por presión y no por gusto",
+        "Que no encuentre su vocación",
+        "Que no pueda costear lo que quiere",
+        "Que se quede sin decidir"
+      ]},
+
+    { id:"disposicion", type:"scale", context:"Hacia adelante",
+      title:"Si existiera un acompañamiento serio centrado en su hijo/a, ¿qué tan dispuestos estarían a involucrarse?",
+      help:"Esto NO es un compromiso — solo queremos medir interés.",
+      min:1,max:5, minLabel:"Nada", maxLabel:"Mucho" },
+
+    { id:"que_valorarian", type:"text", context:"En sus palabras",
+      title:"¿Qué sería lo más valioso que un acompañamiento así podría darle a su hijo/a?",
+      placeholder:"Lo que de verdad les daría tranquilidad…", optional:true }
+  ]
+};
+</script>
+<script src="encuesta-engine.js"></script>
+</body>
+</html>

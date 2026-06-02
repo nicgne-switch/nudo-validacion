@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nudo · Encuesta a docentes y orientadores</title>
+<link rel="stylesheet" href="encuesta-styles.css">
+</head>
+<body>
+<div id="topbar"><div class="bar"><div id="prog"></div></div><span id="count"></span></div>
+
+<div class="wrap">
+  <div class="brand" style="margin-top:8px"><span class="knot">∞</span> <span id="s-title"></span></div>
+  <div id="s-sub"></div>
+
+  <section id="intro">
+    <h1 id="i-title"></h1>
+    <div id="i-body"></div>
+    <span class="itime">⏱ <span id="i-time"></span></span>
+    <div class="trust">
+      Ustedes ven lo que los estudiantes no siempre dicen. Esta <b>investigación anónima</b> busca entender el dolor real de la orientación vocacional desde quien acompaña día a día.
+    </div>
+    <button class="btn accent big" id="btnStart">Empezar →</button>
+  </section>
+
+  <section id="survey" style="display:none"></section>
+
+  <section id="done">
+    <div class="big-emoji">🎓</div>
+    <h2>¡Gracias!</h2>
+    <p>Su mirada desde el aula es clave para entender qué necesitan realmente los estudiantes en esta etapa.</p>
+    <div class="actions">
+      <button class="btn accent big" onclick="newResponse()">Responder de nuevo</button>
+      <button class="btn ghost" onclick="exportAll()">⬇ Exportar respuestas de este dispositivo</button>
+    </div>
+  </section>
+</div>
+
+<script>
+window.NUDO_SURVEY = {
+  id: "orientadores",
+  title: "Nudo",
+  subtitle: "Encuesta a docentes y orientadores",
+  accent: "#f4a23b",
+  intro: {
+    title: "Usted ve lo que<br>los estudiantes callan.",
+    body: "Investigamos cómo se vive, desde el colegio, el reto de la orientación vocacional. No vendemos nada — queremos aprender de su experiencia.",
+    time: "3 minutos"
+  },
+  questions: [
+    { id:"rol", type:"single", context:"Su rol",
+      title:"¿Cuál es su rol en la institución?",
+      options:[
+        "Orientador/a escolar",
+        "Coordinador/a académico",
+        "Docente de bachillerato",
+        "Director/a de grupo",
+        "Psicólogo/a escolar",
+        "Otro"
+      ]},
+
+    { id:"grados", type:"multi", context:"Su rol",
+      title:"¿Con qué grados trabaja principalmente?",
+      options:["8°","9°","10°","11°"] },
+
+    { id:"magnitud", type:"scale", context:"El problema",
+      title:"En su experiencia, ¿qué tan grande es la confusión vocacional entre sus estudiantes?",
+      min:1,max:5, minLabel:"Marginal", maxLabel:"Generalizada" },
+
+    { id:"llegada", type:"single", context:"El problema",
+      title:"Cuando los estudiantes deben decidir, ¿cómo suelen llegar a esa decisión?",
+      options:[
+        "Muy perdidos, sin criterio propio",
+        "Influenciados sobre todo por la familia",
+        "Siguiendo lo que está 'de moda'",
+        "Con algo de criterio pero mucha duda",
+        "Bien preparados, en general"
+      ]},
+
+    { id:"herramientas", type:"multi", context:"Lo que hace el colegio",
+      title:"¿Qué hace hoy el colegio para apoyar esta decisión? Marque todo lo que aplique.",
+      options:[
+        "Tests vocacionales",
+        "Charlas o ferias universitarias",
+        "Orientación individual",
+        "Talleres de proyecto de vida",
+        "Alianzas con universidades",
+        "Muy poco estructurado",
+        "Prácticamente nada"
+      ]},
+
+    { id:"efectividad", type:"scale", context:"Lo que hace el colegio",
+      title:"¿Qué tan efectivas considera las herramientas actuales del colegio para esto?",
+      min:1,max:5, minLabel:"Poco efectivas", maxLabel:"Muy efectivas" },
+
+    { id:"limitante", type:"single", context:"Las barreras",
+      title:"¿Cuál es la mayor limitante para acompañar mejor a los estudiantes en esto?",
+      options:[
+        "Falta de tiempo / sobrecarga",
+        "Demasiados estudiantes por orientador",
+        "Falta de herramientas adecuadas",
+        "Desconexión con el mercado laboral real",
+        "Poco involucramiento de las familias",
+        "Falta de presupuesto"
+      ]},
+
+    { id:"brecha", type:"single", context:"La brecha",
+      title:"¿Qué cree que más les falta a los estudiantes en este proceso?",
+      options:[
+        "Experiencias reales, no solo teoría",
+        "Contacto con profesionales de verdad",
+        "Acompañamiento individual sostenido",
+        "Autoconocimiento",
+        "Información clara de opciones y rutas"
+      ]},
+
+    { id:"interes_solucion", type:"scale", context:"Hacia adelante",
+      title:"¿Qué tan valioso sería para el colegio un acompañamiento vocacional centrado en el estudiante, con experiencias reales?",
+      min:1,max:5, minLabel:"Poco", maxLabel:"Muchísimo" },
+
+    { id:"que_buscaria", type:"text", context:"En sus palabras",
+      title:"Si un aliado externo apoyara la orientación vocacional, ¿qué sería imprescindible para que valga la pena?",
+      placeholder:"Lo que de verdad haría la diferencia…", optional:true },
+
+    { id:"contacto", type:"single", context:"Seguimiento",
+      title:"¿Le interesaría conocer los hallazgos de esta investigación?",
+      optional:true,
+      options:[
+        "Sí, me encantaría",
+        "Tal vez",
+        "No por ahora"
+      ]}
+  ]
+};
+</script>
+<script src="encuesta-engine.js"></script>
+</body>
+</html>

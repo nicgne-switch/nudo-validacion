@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nudo · Propuesta de Investigación con Estudiantes</title>
+<style>
+  :root{
+    --ink:#2a2438;
+    --ink-soft:#5b5470;
+    --cream:#fbf7f0;
+    --cream-2:#f4ece0;
+    --coral:#ff6b5e;
+    --coral-soft:#ffd9d4;
+    --teal:#2f9e8f;
+    --teal-soft:#cdeae5;
+    --amber:#f4a23b;
+    --line:#e7ddcd;
+    --shadow:0 24px 60px -28px rgba(42,36,56,.45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+    background:radial-gradient(120% 120% at 80% 0%, #fff 0%, var(--cream) 45%, var(--cream-2) 100%);
+    color:var(--ink);
+    overflow:hidden;
+  }
+
+  /* ---- deck ---- */
+  .deck{height:100vh;width:100vw;position:relative}
+  .slide{
+    position:absolute;inset:0;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:6vh 8vw;
+    opacity:0;visibility:hidden;
+    transform:translateY(18px) scale(.985);
+    transition:opacity .45s ease, transform .45s ease, visibility .45s;
+    overflow:auto;
+  }
+  .slide.active{opacity:1;visibility:visible;transform:none}
+  .slide.is-center{align-items:center;text-align:center}
+
+  /* ---- type ---- */
+  .kicker{
+    font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--coral);font-weight:700;margin-bottom:1.1rem;
+    display:flex;align-items:center;gap:.6rem;
+  }
+  .kicker::before{content:"";width:26px;height:2px;background:var(--coral);border-radius:2px}
+  .is-center .kicker{justify-content:center}
+  h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.04;font-weight:800;letter-spacing:-.02em;margin-bottom:1.2rem}
+  h2{font-size:clamp(1.7rem,3.4vw,2.7rem);line-height:1.08;font-weight:800;letter-spacing:-.015em;margin-bottom:1.6rem}
+  h3{font-size:1.15rem;font-weight:700;margin-bottom:.5rem}
+  p{font-size:clamp(1rem,1.5vw,1.25rem);line-height:1.6;color:var(--ink-soft);max-width:62ch}
+  .lead{font-size:clamp(1.15rem,2vw,1.5rem);color:var(--ink);max-width:60ch}
+  .quote{font-size:clamp(1.4rem,3vw,2.3rem);font-weight:600;line-height:1.3;font-style:italic;max-width:24ch;margin:0 auto}
+  .muted{color:var(--ink-soft)}
+  strong{color:var(--ink);font-weight:700}
+  .coral{color:var(--coral)}
+  .teal{color:var(--teal)}
+
+  /* ---- layout helpers ---- */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:start;width:100%}
+  .cols-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;width:100%;margin-top:.5rem}
+  .stack>*+*{margin-top:1rem}
+  .pad-top{margin-top:2rem}
+
+  /* ---- cards ---- */
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:20px;
+    padding:1.6rem 1.5rem;box-shadow:var(--shadow);
+  }
+  .card.soft{background:var(--cream);box-shadow:none}
+  .card .num{
+    width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+    font-weight:800;color:#fff;background:var(--coral);margin-bottom:.9rem;font-size:1.05rem;
+  }
+  .card.teal .num{background:var(--teal)}
+  .card.amber .num{background:var(--amber)}
+  .card p{font-size:1rem}
+
+  /* ---- pills / chips ---- */
+  .chip{
+    display:inline-flex;align-items:center;gap:.45rem;
+    background:var(--coral-soft);color:#c8443a;border-radius:999px;
+    padding:.4rem .85rem;font-size:.82rem;font-weight:700;margin:.2rem .35rem .2rem 0;
+  }
+  .chip.teal{background:var(--teal-soft);color:#1f6a5f}
+
+  /* ---- do/dont ---- */
+  .dd{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;width:100%;margin-top:.5rem}
+  .dd .panel{border-radius:18px;padding:1.4rem 1.5rem}
+  .panel.yes{background:var(--teal-soft);border:1px solid #aeded6}
+  .panel.no{background:#ffe5e1;border:1px solid #ffc7c0}
+  .panel h3{display:flex;align-items:center;gap:.5rem}
+  .panel ul{list-style:none;margin-top:.7rem}
+  .panel li{font-size:1rem;line-height:1.5;padding:.35rem 0 .35rem 1.6rem;position:relative;color:var(--ink)}
+  .panel.yes li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:800}
+  .panel.no li::before{content:"✕";position:absolute;left:0;color:var(--coral);font-weight:800}
+
+  /* ---- question / logic mapping ---- */
+  .qmap{display:flex;flex-direction:column;gap:.85rem;width:100%;margin-top:.4rem}
+  .qrow{
+    display:grid;grid-template-columns:1.4fr 1fr;gap:1.2rem;align-items:center;
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.3rem;box-shadow:0 10px 30px -24px rgba(42,36,56,.5);
+  }
+  .qrow .q{font-size:1.05rem;color:var(--ink);font-weight:600;line-height:1.4}
+  .qrow .why{font-size:.92rem;color:var(--ink-soft);line-height:1.45}
+  .qrow .why b{color:var(--teal);font-weight:700}
+  .arrow{color:var(--coral);font-weight:800}
+
+  /* ---- principle table ---- */
+  .ptable{width:100%;border-collapse:collapse;margin-top:.6rem;background:#fff;border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+  .ptable td{padding:1rem 1.2rem;border-bottom:1px solid var(--line);font-size:1rem;vertical-align:top}
+  .ptable tr:last-child td{border-bottom:none}
+  .ptable .principle{font-weight:700;color:var(--ink);width:42%}
+  .ptable .src{color:var(--ink-soft)}
+
+  /* ---- big stat ---- */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;width:100%;margin-top:1rem}
+  .stat{text-align:center}
+  .stat .big{font-size:clamp(2.6rem,6vw,4.5rem);font-weight:800;color:var(--coral);line-height:1;letter-spacing:-.03em}
+  .stat .lbl{margin-top:.5rem;font-size:1rem;color:var(--ink-soft)}
+  .stat.t .big{color:var(--teal)}
+  .stat.a .big{color:var(--amber)}
+
+  /* ---- signal cards ---- */
+  .signals{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;width:100%;margin-top:.5rem}
+  .sig{border-radius:18px;padding:1.4rem;border:1px solid}
+  .sig.g{background:var(--teal-soft);border-color:#aeded6}
+  .sig.y{background:#fef3da;border-color:#f6dca0}
+  .sig.r{background:#ffe5e1;border-color:#ffc7c0}
+  .sig .dot{font-size:1.4rem}
+  .sig h3{margin:.4rem 0 .6rem}
+  .sig p{font-size:.95rem;color:var(--ink)}
+
+  /* ---- timeline ---- */
+  .flow{display:flex;align-items:stretch;gap:0;width:100%;margin-top:1rem;flex-wrap:wrap}
+  .step{flex:1;min-width:160px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.2rem;position:relative;box-shadow:0 10px 30px -24px rgba(42,36,56,.5)}
+  .step + .step{margin-left:1rem}
+  .step .s-num{font-size:.78rem;font-weight:800;letter-spacing:.15em;color:var(--coral);text-transform:uppercase}
+  .step h3{margin:.5rem 0 .3rem;font-size:1.05rem}
+  .step p{font-size:.9rem}
+
+  /* ---- nav ---- */
+  .nav{position:fixed;bottom:22px;right:28px;display:flex;align-items:center;gap:14px;z-index:50}
+  .nav button{
+    width:42px;height:42px;border-radius:50%;border:1px solid var(--line);
+    background:#fff;color:var(--ink);font-size:1.1rem;cursor:pointer;
+    box-shadow:var(--shadow);transition:transform .15s, background .15s;
+    display:grid;place-items:center;
+  }
+  .nav button:hover{transform:translateY(-2px);background:var(--coral);color:#fff;border-color:var(--coral)}
+  .counter{position:fixed;bottom:30px;left:28px;font-size:.85rem;color:var(--ink-soft);font-weight:600;z-index:50;letter-spacing:.05em}
+  .progress{position:fixed;top:0;left:0;height:4px;background:var(--coral);z-index:60;transition:width .4s ease}
+  .brand{position:fixed;top:22px;left:28px;font-weight:800;letter-spacing:-.02em;font-size:1.1rem;z-index:50;display:flex;align-items:center;gap:.5rem}
+  .brand .knot{width:24px;height:24px;border-radius:50%;background:var(--coral);display:inline-grid;place-items:center;color:#fff;font-size:.8rem}
+  .hint{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);font-size:.78rem;color:var(--ink-soft);z-index:50;opacity:.7}
+
+  @media (max-width:820px){
+    .cols,.cols-3,.dd,.stats,.signals,.qrow{grid-template-columns:1fr}
+    .flow{flex-direction:column}.step+.step{margin-left:0;margin-top:1rem}
+    .slide{padding:8vh 7vw}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<div class="brand"><span class="knot">∞</span> Nudo</div>
+
+<div class="deck" id="deck">
+
+  <!-- 1 · PORTADA -->
+  <section class="slide active is-center">
+    <div class="kicker">Propuesta de investigación · 2026</div>
+    <h1>Queremos entender<br>a sus estudiantes<br><span class="coral">antes de proponer nada.</span></h1>
+    <p class="lead" style="margin:0 auto">Una conversación con 10 estudiantes de 8° a 11° para entender cómo viven la decisión de qué estudiar. Investigación, no venta.</p>
+    <div class="pad-top">
+      <span class="chip">30 min por estudiante</span>
+      <span class="chip teal">Anónimo y voluntario</span>
+      <span class="chip">Con consentimiento de padres</span>
+    </div>
+  </section>
+
+  <!-- 2 · QUIÉNES SOMOS -->
+  <section class="slide">
+    <div class="kicker">Quiénes somos</div>
+    <h2>El aliado del estudiante<br>en la decisión más confusa de su vida.</h2>
+    <div class="cols">
+      <div class="stack">
+        <p><strong>Nudo</strong> es un proyecto que acompaña a estudiantes de bachillerato a entenderse y elegir qué estudiar — no con tests que les dicen "sea ingeniero", sino con experiencias reales.</p>
+        <p>Antes de construir o proponerle algo a su colegio, hacemos lo que casi nadie hace: <strong>escuchar primero a los estudiantes.</strong></p>
+      </div>
+      <div class="card soft">
+        <h3 class="coral">Hoy NO venimos a venderles nada</h3>
+        <p>Esta etapa es 100% investigación. No hay producto, no hay programa, no hay contrato. Solo queremos entender el problema desde la voz de sus estudiantes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · POR QUÉ IMPORTA AL COLEGIO -->
+  <section class="slide">
+    <div class="kicker">Por qué les conviene</div>
+    <h2>Qué gana el colegio<br>por dejarnos escuchar.</h2>
+    <div class="cols-3">
+      <div class="card teal"><div class="num">1</div><h3>Un resumen de hallazgos</h3><p>Les entregamos un reporte agregado de qué encontramos en sus estudiantes: dudas, intereses, brechas. Útil para su trabajo de orientación.</p></div>
+      <div class="card teal"><div class="num">2</div><h3>Cero carga operativa</h3><p>Traemos todo listo: consentimientos, logística, agenda. Solo necesitamos su 'sí' y un espacio tranquilo.</p></div>
+      <div class="card teal"><div class="num">3</div><h3>Sus estudiantes, escuchados</h3><p>Una conversación seria, sin agenda comercial, donde un adulto de verdad los escucha sobre su futuro.</p></div>
+    </div>
+  </section>
+
+  <!-- 4 · QUÉ PEDIMOS -->
+  <section class="slide">
+    <div class="kicker">El pedido concreto</div>
+    <h2>Esto es todo lo que necesitamos.</h2>
+    <div class="stats">
+      <div class="stat"><div class="big">10</div><div class="lbl">estudiantes de 8° a 11°,<br>perfiles variados</div></div>
+      <div class="stat t"><div class="big">25′</div><div class="lbl">por conversación,<br>individual y privada</div></div>
+      <div class="stat a"><div class="big">1</div><div class="lbl">espacio tranquilo<br>dentro del colegio</div></div>
+    </div>
+    <p class="pad-top" style="margin:1.5rem auto 0;text-align:center">Nos adaptamos por completo a sus horarios, espacios y protocolos. <strong>Cumpliendo siempre con consentimiento de padres y asentimiento de cada estudiante.</strong></p>
+  </section>
+
+  <!-- 5 · CÓMO CUIDAMOS A LOS MENORES -->
+  <section class="slide">
+    <div class="kicker">Nuestro compromiso</div>
+    <h2>Cómo protegemos a sus estudiantes.</h2>
+    <div class="dd">
+      <div class="panel yes">
+        <h3>✓ Lo que siempre hacemos</h3>
+        <ul>
+          <li>Consentimiento firmado de padres/acudientes</li>
+          <li>Asentimiento del propio estudiante (su 'sí' manda)</li>
+          <li>Datos anónimos, reportados en grupo</li>
+          <li>Solo notas escritas — no grabamos sin permiso</li>
+          <li>El estudiante puede parar cuando quiera</li>
+        </ul>
+      </div>
+      <div class="panel no">
+        <h3>✕ Lo que nunca hacemos</h3>
+        <ul>
+          <li>Usar el nombre del estudiante en reportes</li>
+          <li>Compartir lo que dijo con padres o colegio</li>
+          <li>Venderle o pitchearle algo en la conversación</li>
+          <li>Grabar sin autorización explícita</li>
+          <li>Reducir al estudiante a un puntaje</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · TRANSICIÓN: EL MÉTODO -->
+  <section class="slide is-center">
+    <div class="kicker">El método detrás de las preguntas</div>
+    <blockquote class="quote">"La gente sabe cuáles son sus problemas,<br>pero no sabe cómo resolverlos."</blockquote>
+    <p style="margin:1.4rem auto 0">Basamos nuestras preguntas en <strong>The Mom Test</strong>, un método de investigación que evita un error clásico: que la gente te diga lo que quieres oír.</p>
+  </section>
+
+  <!-- 7 · LOS 3 PRINCIPIOS -->
+  <section class="slide">
+    <div class="kicker">De dónde viene la lógica</div>
+    <h2>Tres reglas que cuidan<br>la honestidad de los datos.</h2>
+    <div class="cols-3">
+      <div class="card"><div class="num">1</div><h3>Hablamos de su vida,<br>no de una idea</h3><p>Nunca preguntamos "¿te gustaría una app que…?". Preguntamos "¿qué hiciste la última vez que…?". Lo concreto no miente.</p></div>
+      <div class="card"><div class="num">2</div><h3>Pasado real,<br>no futuro imaginado</h3><p>El futuro hipotético es donde todos contestan bonito sin querer. El pasado concreto revela lo que de verdad pasó.</p></div>
+      <div class="card"><div class="num">3</div><h3>Escuchamos,<br>no guiamos</h3><p>El estudiante habla el 90% del tiempo. No completamos sus frases ni le sugerimos respuestas.</p></div>
+    </div>
+  </section>
+
+  <!-- 8 · POR QUÉ ESTUDIANTES (sesgos) -->
+  <section class="slide">
+    <div class="kicker">El cuidado extra con menores</div>
+    <h2>Por qué un adolescente<br>tiende a decir lo que cree correcto.</h2>
+    <div class="cols">
+      <div class="stack">
+        <p>Con estudiantes hay tres sesgos que contaminan cualquier conversación mal hecha. Nuestro método los desactiva desde el primer minuto:</p>
+        <p class="muted">Por eso abrimos cada conversación dejando claro: <em>"no hay respuestas correctas, no es una prueba, y no le contamos nada a tus papás ni profes."</em></p>
+      </div>
+      <div class="stack">
+        <div class="card soft"><h3 class="coral">Cortesía</h3><p>Te dicen "qué chévere" para no incomodar al adulto entusiasmado.</p></div>
+        <div class="card soft"><h3 class="coral">Autoridad</h3><p>Eres un adulto en su colegio; sienten que hay una respuesta "correcta".</p></div>
+        <div class="card soft"><h3 class="coral">Deseabilidad social</h3><p>Quieren parecer maduros y con su futuro resuelto.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · LAS PREGUNTAS → LÓGICA (parte 1) -->
+  <section class="slide">
+    <div class="kicker">Las preguntas y su porqué · 1 de 2</div>
+    <h2>Qué preguntamos<br>y qué buscamos entender.</h2>
+    <div class="qmap">
+      <div class="qrow">
+        <div class="q">"Cuéntame la última vez que te sentiste perdido con esto. ¿Qué estabas haciendo?"</div>
+        <div class="why"><span class="arrow">→</span> Saca un <b>recuerdo concreto</b>, no una opinión. Si existe el momento, el dolor es real.</div>
+      </div>
+      <div class="qrow">
+        <div class="q">"¿Quién te ha dado consejos? ¿Coinciden o se contradicen?"</div>
+        <div class="why"><span class="arrow">→</span> Mide la <b>presión de adultos con opiniones distintas</b> sin sugerir que debería haberla.</div>
+      </div>
+      <div class="qrow">
+        <div class="q">"¿Qué has hecho para tratar de aclararte? Todo, incluso lo que no funcionó."</div>
+        <div class="why"><span class="arrow">→</span> La pregunta clave. Si <b>nunca hizo nada</b>, el dolor no es prioritario. Mide acciones, no quejas.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 · LAS PREGUNTAS → LÓGICA (parte 2) -->
+  <section class="slide">
+    <div class="kicker">Las preguntas y su porqué · 2 de 2</div>
+    <h2>De la experiencia<br>al costo real.</h2>
+    <div class="qmap">
+      <div class="qrow">
+        <div class="q">"¿Hiciste el test del colegio? ¿Lo usaste para algo después?"</div>
+        <div class="why"><span class="arrow">→</span> Entiende si <b>las herramientas actuales</b> les sirvieron de verdad o quedaron en el cajón.</div>
+      </div>
+      <div class="qrow">
+        <div class="q">"Cuando descubres que algo te gusta de verdad, ¿cómo te das cuenta? Dame un ejemplo."</div>
+        <div class="why"><span class="arrow">→</span> Revela si aprenden de sí mismos <b>haciendo o respondiendo</b>. Pide la evidencia: el ejemplo.</div>
+      </div>
+      <div class="qrow">
+        <div class="q">"¿Has perdido tiempo, plata o sueño por esta decisión?"</div>
+        <div class="why"><span class="arrow">→</span> Mide el <b>costo real del dolor</b>. Un problema que cuesta algo es un problema que existe.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 · CÓMO LEEMOS LOS RESULTADOS -->
+  <section class="slide">
+    <div class="kicker">Cómo interpretamos lo que escuchamos</div>
+    <h2>Decidimos con criterios,<br>no con corazonadas.</h2>
+    <div class="signals">
+      <div class="sig g"><div class="dot">🟢</div><h3>El dolor es real</h3><p>La mayoría narra momentos concretos de confusión y ya intentaron algo sin éxito. Seguimos a la siguiente etapa.</p></div>
+      <div class="sig y"><div class="dot">🟡</div><h3>El dolor es tibio</h3><p>Aparece, pero nadie ha actuado. Entendemos por qué no es prioritario antes de avanzar.</p></div>
+      <div class="sig r"><div class="dot">🔴</div><h3>Replanteamos</h3><p>La mayoría ya tiene claro y no le angustia. Sería un gran hallazgo — pivotamos con orgullo.</p></div>
+    </div>
+    <p class="pad-top" style="text-align:center;margin:1.4rem auto 0">Cualquiera de los tres resultados nos enseña. <strong>No buscamos confirmarnos — buscamos la verdad.</strong></p>
+  </section>
+
+  <!-- 12 · EL PROCESO -->
+  <section class="slide">
+    <div class="kicker">Cómo se vería</div>
+    <h2>Cuatro pasos sencillos.</h2>
+    <div class="flow">
+      <div class="step"><div class="s-num">Paso 1</div><h3>Su aprobación</h3><p>Revisan esta propuesta y el formato de consentimiento. Definimos fechas.</p></div>
+      <div class="step"><div class="s-num">Paso 2</div><h3>Consentimientos</h3><p>Enviamos el formato a las familias de los estudiantes seleccionados.</p></div>
+      <div class="step"><div class="s-num">Paso 3</div><h3>Conversaciones</h3><p>10 charlas de 25 min en un espacio del colegio, durante 1–2 días.</p></div>
+      <div class="step"><div class="s-num">Paso 4</div><h3>Hallazgos</h3><p>Les compartimos el resumen agregado del grupo.</p></div>
+    </div>
+  </section>
+
+  <!-- 13 · CIERRE -->
+  <section class="slide is-center">
+    <div class="kicker">En una frase</div>
+    <blockquote class="quote" style="max-width:30ch">Somos el único actor que quiere entender al estudiante <span class="coral">sin una agenda escondida con él.</span></blockquote>
+    <p class="pad-top" style="margin:1.6rem auto 0">¿Nos ayudan a escuchar a sus estudiantes?</p>
+    <div class="pad-top muted" style="font-size:1rem">
+      <strong>Equipo Nudo</strong> · Santiago · Marta · Antonio · Nicolás<br>
+      alohanudo@gmail.com · +57 312 543 7073
+    </div>
+  </section>
+
+</div>
+
+<div class="counter"><span id="cur">1</span> / <span id="tot">13</span></div>
+<div class="hint">← → para navegar · F pantalla completa</div>
+<div class="nav">
+  <button id="prev" aria-label="Anterior">‹</button>
+  <button id="next" aria-label="Siguiente">›</button>
+</div>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  let i=0;
+  const cur=document.getElementById('cur');
+  const tot=document.getElementById('tot');
+  const prog=document.getElementById('progress');
+  tot.textContent=slides.length;
+
+  function go(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+    cur.textContent=i+1;
+    prog.style.width=((i+1)/slides.length*100)+'%';
+  }
+  document.getElementById('next').onclick=()=>go(i+1);
+  document.getElementById('prev').onclick=()=>go(i-1);
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(i+1)}
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(i-1)}
+    if(e.key==='Home')go(0);
+    if(e.key==='End')go(slides.length-1);
+    if(e.key.toLowerCase()==='f'){
+      if(!document.fullscreenElement)document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    }
+  });
+  // swipe on touch
+  let x0=null;
+  document.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+  document.addEventListener('touchend',e=>{
+    if(x0===null)return;
+    const dx=e.changedTouches[0].clientX-x0;
+    if(Math.abs(dx)>50)go(i+(dx<0?1:-1));
+    x0=null;
+  },{passive:true});
+  go(0);
+</script>
+</body>
+</html>

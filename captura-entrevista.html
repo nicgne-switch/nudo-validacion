@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Nudo · Captura de Entrevista</title>
+<style>
+  :root{
+    --ink:#2a2438;--ink-soft:#5b5470;--cream:#fbf7f0;--cream-2:#f4ece0;
+    --coral:#ff6b5e;--coral-soft:#ffd9d4;--teal:#2f9e8f;--teal-soft:#cdeae5;
+    --amber:#f4a23b;--line:#e7ddcd;--red:#e0483b;
+    --shadow:0 18px 44px -26px rgba(42,36,56,.45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+    background:radial-gradient(120% 100% at 80% 0%, #fff, var(--cream) 50%, var(--cream-2));
+    color:var(--ink);min-height:100vh;padding-bottom:120px;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:18px}
+
+  /* header */
+  header{display:flex;align-items:center;justify-content:space-between;padding:8px 0 16px}
+  .brand{font-weight:800;letter-spacing:-.02em;font-size:1.15rem;display:flex;align-items:center;gap:.5rem}
+  .knot{width:26px;height:26px;border-radius:50%;background:var(--coral);display:grid;place-items:center;color:#fff;font-size:.85rem}
+  .rec-badge{display:none;align-items:center;gap:.4rem;font-size:.8rem;font-weight:700;color:var(--red)}
+  .rec-badge.on{display:flex}
+  .rec-dot{width:10px;height:10px;border-radius:50%;background:var(--red);animation:pulse 1.2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+  h1{font-size:1.4rem;font-weight:800;letter-spacing:-.01em;margin-bottom:4px}
+  .sub{color:var(--ink-soft);font-size:.95rem;margin-bottom:18px}
+
+  /* cards */
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);margin-bottom:16px}
+  .card.soft{background:var(--cream);box-shadow:none}
+  .card h2{font-size:1.05rem;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:.5rem}
+  .pill{font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--coral);border-radius:999px;padding:3px 9px}
+  .pill.teal{background:var(--teal)}.pill.amber{background:var(--amber)}
+
+  /* meta inputs */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  label{font-size:.78rem;font-weight:700;color:var(--ink-soft);display:block;margin-bottom:4px}
+  input,select,textarea{
+    width:100%;font:inherit;font-size:.95rem;color:var(--ink);
+    background:var(--cream);border:1px solid var(--line);border-radius:11px;padding:10px 12px;
+  }
+  input:focus,select,textarea:focus,select:focus{outline:2px solid var(--coral-soft);border-color:var(--coral)}
+  textarea{resize:vertical;min-height:64px}
+
+  /* recorder */
+  .rec-wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .btn{
+    font:inherit;font-weight:700;border:none;border-radius:12px;padding:12px 18px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:.5rem;transition:transform .12s, filter .12s;font-size:.95rem;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn-rec{background:var(--red);color:#fff}
+  .btn-stop{background:var(--ink);color:#fff}
+  .btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .btn-coral{background:var(--coral);color:#fff}
+  .btn-teal{background:var(--teal);color:#fff}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.3rem;letter-spacing:.02em}
+  .rec-note{font-size:.82rem;color:var(--ink-soft);margin-top:10px;line-height:1.45}
+  audio{width:100%;margin-top:12px}
+
+  /* layers / guion */
+  .layer{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden;background:#fff}
+  .layer-head{display:flex;align-items:center;gap:10px;padding:13px 15px;cursor:pointer;user-select:none}
+  .layer-head:hover{background:var(--cream)}
+  .layer-tag{font-size:.65rem;font-weight:800;letter-spacing:.08em;color:var(--teal);background:var(--teal-soft);border-radius:6px;padding:2px 6px;white-space:nowrap}
+  .layer-title{font-weight:700;font-size:.98rem;flex:1}
+  .chev{transition:transform .25s;color:var(--ink-soft)}
+  .layer.open .chev{transform:rotate(90deg)}
+  .layer-body{max-height:0;overflow:hidden;transition:max-height .35s ease}
+  .layer.open .layer-body{max-height:600px}
+  .layer-body ul{list-style:none;padding:4px 15px 15px}
+  .layer-body li{position:relative;padding:8px 8px 8px 26px;font-size:.95rem;line-height:1.45;color:var(--ink);border-radius:8px;cursor:pointer}
+  .layer-body li:hover{background:var(--cream)}
+  .layer-body li::before{content:"›";position:absolute;left:10px;color:var(--coral);font-weight:800}
+  .layer-body li.asked{color:var(--ink-soft);text-decoration:line-through;opacity:.65}
+  .hint-line{font-size:.82rem;color:var(--amber);font-style:italic;padding:0 15px 12px;line-height:1.4}
+
+  /* quick capture bar */
+  .capture-tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+  .ctab{font:inherit;font-size:.85rem;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;color:var(--ink-soft)}
+  .ctab.active{background:var(--coral);color:#fff;border-color:var(--coral)}
+
+  /* verbatim list */
+  .vlist{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .vitem{display:flex;align-items:flex-start;gap:8px;background:var(--cream);border-radius:11px;padding:10px 12px;font-size:.92rem;line-height:1.4}
+  .vitem .vt{font-size:.62rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 6px;border-radius:5px;white-space:nowrap;margin-top:1px}
+  .vt.quote{background:var(--coral-soft);color:#c8443a}
+  .vt.action{background:var(--teal-soft);color:#1f6a5f}
+  .vt.surprise{background:#fde9c7;color:#a86a12}
+  .vitem .vx{margin-left:auto;color:var(--ink-soft);cursor:pointer;font-weight:700;padding:0 4px}
+  .vtime{font-size:.7rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+
+  /* hypotheses */
+  .hyp{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .hyp:last-child{border-bottom:none}
+  .hyp .hl{flex:1;font-size:.9rem;line-height:1.35}
+  .hyp .hl b{color:var(--coral)}
+  .seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+  .seg button{font:inherit;font-size:.95rem;border:none;background:#fff;padding:7px 11px;cursor:pointer;color:var(--ink-soft)}
+  .seg button.sel[data-v="ok"]{background:var(--teal);color:#fff}
+  .seg button.sel[data-v="no"]{background:var(--coral);color:#fff}
+  .seg button.sel[data-v="amb"]{background:var(--amber);color:#fff}
+
+  /* intensity */
+  .intensity{display:flex;gap:8px;margin-top:8px}
+  .intensity button{flex:1;font:inherit;font-weight:800;font-size:1.1rem;border:1px solid var(--line);background:#fff;border-radius:11px;padding:12px 0;cursor:pointer;color:var(--ink-soft)}
+  .intensity button.sel{background:var(--coral);color:#fff;border-color:var(--coral)}
+  .iscale{display:flex;justify-content:space-between;font-size:.72rem;color:var(--ink-soft);margin-top:6px}
+
+  /* commitment chips */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .chk{font:inherit;font-size:.85rem;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;cursor:pointer;color:var(--ink-soft)}
+  .chk.sel{background:var(--teal);color:#fff;border-color:var(--teal)}
+
+  /* footer actions */
+  .footbar{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 18px;z-index:40}
+  .footbar .inner{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center}
+  .footbar .spacer{flex:1}
+  .status{font-size:.8rem;color:var(--ink-soft)}
+
+  .tip{background:var(--coral-soft);border-radius:11px;padding:10px 13px;font-size:.85rem;color:#a23a32;line-height:1.45;margin-bottom:14px}
+  details.help summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--ink-soft);padding:6px 0}
+  details.help div{font-size:.85rem;color:var(--ink-soft);line-height:1.5;padding:6px 0}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  @media(max-width:520px){.grid2,.twocol{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand"><span class="knot">∞</span> Nudo · Captura</div>
+    <div class="rec-badge" id="recBadge"><span class="rec-dot"></span><span id="recTime">00:00</span></div>
+  </header>
+
+  <h1>Entrevista de validación</h1>
+  <p class="sub">Guion en vivo · grabación · registro para análisis con IA</p>
+
+  <div class="tip">🔒 <b>Recuerda:</b> esta conversación es sobre la vida del estudiante — <b>no menciones Nudo</b>. Graba solo con consentimiento de padres y asentimiento del estudiante.</div>
+
+  <!-- ===== META ===== -->
+  <section class="card">
+    <h2><span class="pill">Datos</span> de la entrevista</h2>
+    <div class="grid2">
+      <div><label>Código del estudiante (anónimo)</label><input id="m_code" placeholder="EST-01"></div>
+      <div><label>Grado</label>
+        <select id="m_grade"><option value="">—</option><option>8°</option><option>9°</option><option>10°</option><option>11°</option></select>
+      </div>
+      <div><label>Edad</label><input id="m_age" type="number" inputmode="numeric" placeholder="15"></div>
+      <div><label>Entrevistador</label><input id="m_interviewer" placeholder="Nico"></div>
+    </div>
+    <div class="grid2" style="margin-top:10px">
+      <label class="chk-row" style="display:flex;align-items:center;gap:8px;background:var(--cream);border-radius:11px;padding:11px;cursor:pointer;font-size:.88rem;font-weight:600">
+        <input type="checkbox" id="m_consent" style="width:auto"> Consentimiento de padres ✓
+      </label>
+      <label class="chk-row" style="display:flex;align-items:center;gap:8px;background:var(--cream);border-radius:11px;padding:11px;cursor:pointer;font-size:.88rem;font-weight:600">
+        <input type="checkbox" id="m_assent" style="width:auto"> Asentimiento del estudiante ✓
+      </label>
+    </div>
+  </section>
+
+  <!-- ===== RECORDER ===== -->
+  <section class="card">
+    <h2><span class="pill amber">Audio</span> grabación</h2>
+    <div class="rec-wrap">
+      <button class="btn btn-rec" id="btnRec">● Grabar</button>
+      <button class="btn btn-stop" id="btnStop" disabled>■ Detener</button>
+      <span class="timer" id="bigTimer">00:00</span>
+    </div>
+    <div class="rec-note">El audio se queda en <b>este dispositivo</b> — no se sube a ningún lado. Al final lo descargas junto con las notas. Pide permiso del micrófono cuando el navegador lo solicite.</div>
+    <audio id="player" controls style="display:none"></audio>
+  </section>
+
+  <!-- ===== GUION ===== -->
+  <section class="card">
+    <h2><span class="pill teal">Guion</span> sigue el hilo, no leas en orden</h2>
+    <div id="guion"></div>
+  </section>
+
+  <!-- ===== CAPTURA RÁPIDA ===== -->
+  <section class="card">
+    <h2><span class="pill">Captura</span> rápida durante la charla</h2>
+    <p style="font-size:.85rem;color:var(--ink-soft);margin-bottom:10px">Escribe lo que oigas y marca el tipo. Se guarda con el minuto del audio para volver luego.</p>
+    <div class="capture-tabs">
+      <button class="ctab active" data-type="quote">💬 Frase textual</button>
+      <button class="ctab" data-type="action">🔨 Acción real</button>
+      <button class="ctab" data-type="surprise">✨ Sorpresa</button>
+    </div>
+    <div style="display:flex;gap:8px">
+      <textarea id="capInput" placeholder='"Yo no quiero perder cuatro años como mi primo..."' style="min-height:48px"></textarea>
+    </div>
+    <button class="btn btn-coral" id="capAdd" style="margin-top:10px;width:100%">+ Agregar al registro</button>
+    <div class="vlist" id="vlist"></div>
+  </section>
+
+  <!-- ===== HIPÓTESIS ===== -->
+  <section class="card">
+    <h2><span class="pill teal">Señales</span> por hipótesis</h2>
+    <p style="font-size:.85rem;color:var(--ink-soft);margin-bottom:10px">Marca al cierre: ✓ confirma · ~ ambiguo · ✗ rompe (¡romper es oro!).</p>
+    <div id="hyps"></div>
+  </section>
+
+  <!-- ===== INTENSIDAD ===== -->
+  <section class="card">
+    <h2><span class="pill amber">Dolor</span> intensidad (1–5)</h2>
+    <p style="font-size:.85rem;color:var(--ink-soft);margin-bottom:6px">Según el <b>costo real narrado</b> (tiempo, plata, ansiedad) — no según cuánto se quejó.</p>
+    <div class="intensity" id="intensity"></div>
+    <div class="iscale"><span>1 · sin dolor</span><span>5 · dolor activo y costoso</span></div>
+  </section>
+
+  <!-- ===== COMPROMISO ===== -->
+  <section class="card">
+    <h2><span class="pill teal">Compromiso</span> señales suaves de demanda</h2>
+    <div class="chips" id="commit"></div>
+  </section>
+
+  <!-- ===== NOTA LIBRE + CHECK ===== -->
+  <section class="card">
+    <h2><span class="pill">Síntesis</span> en frío</h2>
+    <label>¿Qué aprendiste que NO esperabas?</label>
+    <textarea id="freeNote" placeholder="La sorpresa real de esta conversación..."></textarea>
+    <details class="help" style="margin-top:12px">
+      <summary>✅ Check de calidad (¿preguntaste bien?)</summary>
+      <div id="qualityCheck"></div>
+    </details>
+  </section>
+
+  <details class="help card soft">
+    <summary>ℹ️ Recordatorios de técnica</summary>
+    <div class="twocol" style="margin-top:8px">
+      <div>
+        <b style="color:var(--teal)">SÍ</b>
+        <div>Que hable él/ella el 90% · "¿Por qué?" x3 · Pide el ejemplo concreto · Aguanta el silencio (cuenta 5) · Frases textuales</div>
+      </div>
+      <div>
+        <b style="color:var(--coral)">NO</b>
+        <div>"¿No sería genial una app que…?" · "¿Usarías…?" (futuro = mentira amable) · Explicar Nudo · Completar sus frases · Tomar "sí me serviría" como validación</div>
+      </div>
+    </div>
+  </details>
+
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div class="footbar">
+  <div class="inner">
+    <span class="status" id="status">Sin guardar</span>
+    <span class="spacer"></span>
+    <button class="btn btn-ghost" id="btnAudio" disabled>⬇ Audio</button>
+    <button class="btn btn-teal" id="btnExport">⬇ Guardar datos</button>
+  </div>
+</div>
+
+<script>
+/* ---------- data model ---------- */
+const LAYERS = [
+  {tag:"HIELO", title:"Romper el hielo", hint:"Escucha el tono: ¿seguridad, evasión, risa nerviosa?", qs:[
+    "¿En qué grado estás y cómo te ha ido este año?",
+    "Cuando te preguntan '¿qué vas a estudiar?', ¿qué respondes normalmente?"]},
+  {tag:"H1·H6", title:"El problema en pasado concreto", hint:"Si dice 'nada difícil' — anótalo. Es una hipótesis rompiéndose, y eso es oro.", qs:[
+    "¿Última vez que pensaste en serio en qué hacer después del colegio? ¿Qué pasó ese día?",
+    "Cuéntame la última vez que te sentiste perdido con esto. ¿Qué estabas haciendo?",
+    "¿Qué es lo más difícil de tener que decidir esto ahora?"]},
+  {tag:"H2", title:"Los actores y la presión", hint:"Buscamos la tensión real, que la narre — no que confirme 'sí hay presión'.", qs:[
+    "¿Quién te ha dado consejos sobre qué estudiar? ¿Qué te dijo cada uno?",
+    "¿Esos consejos coinciden o se contradicen?",
+    "¿Cómo te sentiste la última vez que hablaste de esto con tus papás?"]},
+  {tag:"H3·H4·H5", title:"Lo que ya intentó — capa clave", hint:"Si NUNCA hizo nada, el dolor no es prioritario. Mide acciones, no quejas.", qs:[
+    "¿Qué has hecho para tratar de aclararte? Todo, incluso lo que no funcionó.",
+    "¿Hiciste el test del colegio? ¿Qué te dio? ¿Lo usaste para algo después?",
+    "¿Conoces a alguien que trabaje en lo que te llama? ¿Has hablado con esa persona?",
+    "Cuando descubres que algo te gusta de verdad, ¿cómo te das cuenta? Dame un ejemplo."]},
+  {tag:"H6", title:"Costo y profundidad del dolor", hint:"El costo real — tiempo, plata, ansiedad — es la mejor prueba de que el dolor existe.", qs:[
+    "Si pudieras resolver UNA sola cosa de este tema, ¿cuál sería?",
+    "¿Qué pasa si no lo resuelves? ¿Te preocupa? ¿Por qué?",
+    "¿Has perdido tiempo, plata o sueño por esta decisión?"]},
+  {tag:"CIERRE", title:"Cierre sin pitch", hint:"Guarda el contacto para la ronda 2 — valida compromiso de forma suave.", qs:[
+    "¿Algo importante que no te haya preguntado?",
+    "Si conozco a otro estudiante igual, ¿qué le dirías que necesita?",
+    "¿Puedo escribirte si me surge otra pregunta?"]}
+];
+const HYPS = [
+  {id:"H1", t:"<b>H1</b> · Siente confusión real sobre qué estudiar"},
+  {id:"H2", t:"<b>H2</b> · Adultos le dicen cosas distintas → lo presiona"},
+  {id:"H3", t:"<b>H3</b> · Tests/charlas/orientadores NO le sirvieron"},
+  {id:"H4", t:"<b>H4</b> · No conoce de cerca a profesionales de su interés"},
+  {id:"H5", t:"<b>H5</b> · Aprende de sí mismo HACIENDO, no respondiendo"},
+  {id:"H6", t:"<b>H6</b> · Le da miedo elegir mal y 'perder años'"}
+];
+const COMMITS = ["Dio contacto","Pidió que volviéramos","Ofreció presentar a alguien","Quiso saber más al final"];
+const QCHECK = [
+  "Aprendí algo que me incomodó o no esperaba",
+  "Tengo 3+ frases textuales citables",
+  "Habló de HECHOS del pasado (no opinó del futuro)",
+  "NUNCA dije qué es Nudo"
+];
+
+/* ---------- state ---------- */
+const state = {verbatims:[], hyps:{}, intensity:null, commits:[], quality:[], freeNote:""};
+let recStartMs = null;
+
+/* ---------- render guion ---------- */
+const guion = document.getElementById('guion');
+LAYERS.forEach((L,idx)=>{
+  const el = document.createElement('div');
+  el.className = 'layer' + (idx===0?' open':'');
+  el.innerHTML = `
+    <div class="layer-head"><span class="layer-tag">${L.tag}</span><span class="layer-title">${L.title}</span><span class="chev">›</span></div>
+    <div class="layer-body">
+      <ul>${L.qs.map(q=>`<li>${q}</li>`).join('')}</ul>
+      <div class="hint-line">⚑ ${L.hint}</div>
+    </div>`;
+  el.querySelector('.layer-head').onclick = ()=> el.classList.toggle('open');
+  el.querySelectorAll('li').forEach(li=> li.onclick = e=>{e.stopPropagation();li.classList.toggle('asked')});
+  guion.appendChild(el);
+});
+
+/* ---------- render hyps ---------- */
+const hypsEl = document.getElementById('hyps');
+HYPS.forEach(h=>{
+  const row = document.createElement('div');
+  row.className='hyp';
+  row.innerHTML = `<div class="hl">${h.t}</div>
+    <div class="seg" data-h="${h.id}">
+      <button data-v="ok">✓</button><button data-v="amb">~</button><button data-v="no">✗</button>
+    </div>`;
+  row.querySelectorAll('.seg button').forEach(b=> b.onclick=()=>{
+    row.querySelectorAll('.seg button').forEach(x=>x.classList.remove('sel'));
+    b.classList.add('sel'); state.hyps[h.id]=b.dataset.v; persist();
+  });
+  hypsEl.appendChild(row);
+});
+
+/* ---------- intensity ---------- */
+const intEl = document.getElementById('intensity');
+[1,2,3,4,5].forEach(n=>{
+  const b=document.createElement('button');b.textContent=n;
+  b.onclick=()=>{intEl.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');state.intensity=n;persist()};
+  intEl.appendChild(b);
+});
+
+/* ---------- commits ---------- */
+const commitEl = document.getElementById('commit');
+COMMITS.forEach(c=>{
+  const b=document.createElement('button');b.className='chk';b.textContent=c;
+  b.onclick=()=>{b.classList.toggle('sel');state.commits=[...commitEl.querySelectorAll('.chk.sel')].map(x=>x.textContent);persist()};
+  commitEl.appendChild(b);
+});
+
+/* ---------- quality check ---------- */
+const qcEl = document.getElementById('qualityCheck');
+QCHECK.forEach(q=>{
+  const l=document.createElement('label');l.style.cssText='display:flex;gap:8px;align-items:flex-start;padding:6px 0;cursor:pointer';
+  l.innerHTML=`<input type="checkbox" style="width:auto;margin-top:3px"> <span>${q}</span>`;
+  l.querySelector('input').onchange=e=>{state.quality=[...qcEl.querySelectorAll('input:checked')].length;persist()};
+  qcEl.appendChild(l);
+});
+qcEl.insertAdjacentHTML('beforeend','<div style="margin-top:8px;font-size:.82rem;color:var(--coral)">Si saliste sintiéndote "validado y feliz" → probablemente preguntaste mal.</div>');
+
+/* ---------- capture ---------- */
+let capType='quote';
+document.querySelectorAll('.ctab').forEach(t=> t.onclick=()=>{
+  document.querySelectorAll('.ctab').forEach(x=>x.classList.remove('active'));t.classList.add('active');capType=t.dataset.type;
+});
+const vlist=document.getElementById('vlist');
+function fmt(ms){const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function addVerbatim(){
+  const txt=document.getElementById('capInput').value.trim();
+  if(!txt)return;
+  const at = recStartMs ? fmt(Date.now()-recStartMs) : '—';
+  const v={type:capType,text:txt,at};
+  state.verbatims.push(v);
+  document.getElementById('capInput').value='';
+  renderV();persist();
+}
+document.getElementById('capAdd').onclick=addVerbatim;
+document.getElementById('capInput').addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter')addVerbatim()});
+function renderV(){
+  const labels={quote:'Frase',action:'Acción',surprise:'Sorpresa'};
+  vlist.innerHTML=state.verbatims.map((v,i)=>`
+    <div class="vitem">
+      <span class="vt ${v.type}">${labels[v.type]}</span>
+      <span>${v.text} <span class="vtime">${v.at}</span></span>
+      <span class="vx" data-i="${i}">✕</span>
+    </div>`).join('');
+  vlist.querySelectorAll('.vx').forEach(x=> x.onclick=()=>{state.verbatims.splice(+x.dataset.i,1);renderV();persist()});
+}
+
+/* ---------- recorder ---------- */
+let mediaRec, chunks=[], audioBlob=null, timerInt=null;
+const btnRec=document.getElementById('btnRec'),btnStop=document.getElementById('btnStop');
+const bigTimer=document.getElementById('bigTimer'),recBadge=document.getElementById('recBadge'),recTime=document.getElementById('recTime');
+btnRec.onclick=async()=>{
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    chunks=[];mediaRec=new MediaRecorder(stream);
+    mediaRec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+    mediaRec.onstop=()=>{
+      audioBlob=new Blob(chunks,{type:mediaRec.mimeType||'audio/webm'});
+      const url=URL.createObjectURL(audioBlob);
+      const p=document.getElementById('player');p.src=url;p.style.display='block';
+      document.getElementById('btnAudio').disabled=false;
+      stream.getTracks().forEach(t=>t.stop());
+    };
+    mediaRec.start();recStartMs=Date.now();
+    btnRec.disabled=true;btnStop.disabled=false;recBadge.classList.add('on');
+    timerInt=setInterval(()=>{const t=fmt(Date.now()-recStartMs);bigTimer.textContent=t;recTime.textContent=t},500);
+    setStatus('Grabando…');
+  }catch(err){alert('No se pudo acceder al micrófono. Revisa los permisos del navegador.\n\n'+err.message)}
+};
+btnStop.onclick=()=>{
+  if(mediaRec&&mediaRec.state!=='inactive')mediaRec.stop();
+  clearInterval(timerInt);btnRec.disabled=false;btnStop.disabled=true;recBadge.classList.remove('on');
+  setStatus('Grabación lista');
+};
+
+/* ---------- meta binding ---------- */
+['m_code','m_grade','m_age','m_interviewer','m_consent','m_assent','freeNote'].forEach(id=>{
+  const el=document.getElementById(id);
+  el.addEventListener('input',persist);el.addEventListener('change',persist);
+});
+
+/* ---------- persistence (localStorage autosave) ---------- */
+function collect(){
+  return {
+    meta:{
+      code:val('m_code'),grade:val('m_grade'),age:val('m_age'),interviewer:val('m_interviewer'),
+      consent:document.getElementById('m_consent').checked,assent:document.getElementById('m_assent').checked,
+      capturedAt:new Date().toISOString()
+    },
+    verbatims:state.verbatims,
+    hypotheses:state.hyps,
+    painIntensity:state.intensity,
+    commitments:state.commits,
+    qualityChecks:state.quality,
+    surpriseNote:document.getElementById('freeNote').value.trim()
+  };
+}
+function val(id){return document.getElementById(id).value.trim()}
+function persist(){
+  state.freeNote=document.getElementById('freeNote').value;
+  try{localStorage.setItem('nudo_interview_draft',JSON.stringify(collect()));setStatus('Guardado local ✓')}catch(e){}
+}
+function restore(){
+  try{
+    const d=JSON.parse(localStorage.getItem('nudo_interview_draft'));
+    if(!d)return;
+    if(d.meta){['code','grade','age','interviewer'].forEach(k=>{if(d.meta[k])document.getElementById('m_'+k).value=d.meta[k]});
+      document.getElementById('m_consent').checked=!!d.meta.consent;document.getElementById('m_assent').checked=!!d.meta.assent;}
+    if(d.surpriseNote)document.getElementById('freeNote').value=d.surpriseNote;
+    state.verbatims=d.verbatims||[];renderV();
+    state.hyps=d.hypotheses||{};Object.entries(state.hyps).forEach(([h,v])=>{
+      const b=document.querySelector(`.seg[data-h="${h}"] button[data-v="${v}"]`);if(b)b.classList.add('sel')});
+    if(d.painIntensity){state.intensity=d.painIntensity;intEl.children[d.painIntensity-1]?.classList.add('sel')}
+    if(d.commitments){state.commits=d.commitments;commitEl.querySelectorAll('.chk').forEach(c=>{if(d.commitments.includes(c.textContent))c.classList.add('sel')})}
+  }catch(e){}
+}
+function setStatus(t){document.getElementById('status').textContent=t}
+
+/* ---------- export ---------- */
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+document.getElementById('btnExport').onclick=()=>{
+  const data=collect();
+  const code=data.meta.code||'sin-codigo';
+  download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),`nudo-entrevista-${code}.json`);
+  setStatus('Datos descargados ✓');
+};
+document.getElementById('btnAudio').onclick=()=>{
+  if(!audioBlob)return;
+  const code=val('m_code')||'sin-codigo';
+  const ext=(audioBlob.type.includes('mp4')||audioBlob.type.includes('aac'))?'m4a':'webm';
+  download(audioBlob,`nudo-audio-${code}.${ext}`);
+};
+
+restore();setStatus('Listo');
+</script>
+</body>
+</html>

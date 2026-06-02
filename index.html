@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nudo · Sistema de Validación</title>
+<style>
+  :root{
+    --ink:#2a2438;--ink-soft:#5b5470;--cream:#fbf7f0;--cream-2:#f4ece0;
+    --coral:#ff6b5e;--coral-soft:#ffd9d4;--teal:#2f9e8f;--teal-soft:#cdeae5;
+    --amber:#f4a23b;--line:#e7ddcd;--shadow:0 18px 44px -26px rgba(42,36,56,.45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+    background:radial-gradient(120% 100% at 80% 0%, #fff, var(--cream) 50%, var(--cream-2));
+    color:var(--ink);min-height:100vh}
+  .wrap{max-width:1040px;margin:0 auto;padding:48px 24px 80px}
+  .brand{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.3rem;letter-spacing:-.02em;margin-bottom:30px}
+  .knot{width:30px;height:30px;border-radius:50%;background:var(--coral);display:grid;place-items:center;color:#fff;font-size:.95rem}
+  h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;letter-spacing:-.02em;line-height:1.05;margin-bottom:14px}
+  .lead{font-size:1.2rem;color:var(--ink-soft);max-width:60ch;line-height:1.55;margin-bottom:8px}
+  .quote{font-style:italic;color:var(--ink-soft);font-size:1rem;margin:18px 0 40px;padding-left:16px;border-left:3px solid var(--coral)}
+
+  .section-label{font-size:.78rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--coral);margin:44px 0 18px;display:flex;align-items:center;gap:.6rem}
+  .section-label::before{content:"";width:24px;height:2px;background:var(--coral);border-radius:2px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+  .tool{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow);text-decoration:none;color:inherit;transition:transform .15s, box-shadow .15s;position:relative;overflow:hidden}
+  .tool:hover{transform:translateY(-4px);box-shadow:0 26px 50px -24px rgba(42,36,56,.5)}
+  .tool .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;margin-bottom:16px}
+  .ic.coral{background:var(--coral-soft)}.ic.teal{background:var(--teal-soft)}.ic.amber{background:#fde9c7}.ic.ink{background:var(--cream-2)}
+  .tool h3{font-size:1.2rem;font-weight:800;margin-bottom:6px}
+  .tool p{font-size:.92rem;color:var(--ink-soft);line-height:1.5;flex:1}
+  .tool .go{margin-top:16px;font-weight:700;font-size:.9rem;color:var(--coral);display:flex;align-items:center;gap:.4rem}
+  .tool.teal .go{color:var(--teal)}.tool.amber .go{color:#c97f1a}
+  .badge{position:absolute;top:18px;right:18px;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--cream-2);color:var(--ink-soft);border-radius:999px;padding:4px 10px}
+
+  .flowbar{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:10px}
+  .fstep{flex:1;min-width:200px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 10px 30px -24px rgba(42,36,56,.5)}
+  .fstep .n{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--coral)}
+  .fstep h4{font-size:1rem;margin:6px 0 4px}
+  .fstep p{font-size:.85rem;color:var(--ink-soft);line-height:1.45}
+
+  .doc{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px 16px;text-decoration:none;color:inherit;transition:border-color .15s}
+  .doc:hover{border-color:var(--coral)}
+  .doc .di{font-size:1.3rem}
+  .doc b{font-size:.95rem}.doc span{font-size:.82rem;color:var(--ink-soft);display:block}
+  .docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+
+  footer{margin-top:60px;padding-top:24px;border-top:1px solid var(--line);font-size:.85rem;color:var(--ink-soft);line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><span class="knot">∞</span> Nudo · Sistema de Validación</div>
+
+  <h1>Antes de vender Nudo,<br>escuchamos a quien importa.</h1>
+  <p class="lead">Todo lo que necesitas para validar si el dolor vocacional es real — entrevistas grabadas para que la IA las procese, encuestas para escalar, y la presentación para entrar al colegio.</p>
+  <p class="quote">"La gente sabe cuáles son sus problemas, pero no sabe cómo resolverlos." — The Mom Test</p>
+
+  <!-- FLUJO -->
+  <div class="section-label">El flujo en 4 momentos</div>
+  <div class="flowbar">
+    <div class="fstep"><div class="n">1 · Entrar</div><h4>Aprobar con el colegio</h4><p>Presentación + consentimiento + primer contacto.</p></div>
+    <div class="fstep"><div class="n">2 · Profundizar</div><h4>10 entrevistas grabadas</h4><p>App de captura: guion + audio + señales.</p></div>
+    <div class="fstep"><div class="n">3 · Escalar</div><h4>Encuestas a 3 públicos</h4><p>Estudiantes, padres y orientadores.</p></div>
+    <div class="fstep"><div class="n">4 · Decidir</div><h4>Analizar con IA</h4><p>Subes los JSON + audios → veredicto 🟢🟡🔴.</p></div>
+  </div>
+
+  <!-- HERRAMIENTAS VIVAS -->
+  <div class="section-label">Herramientas (ábrelas y úsalas)</div>
+  <div class="grid">
+    <a class="tool" href="captura-entrevista.html">
+      <span class="badge">Presencial</span>
+      <div class="ic coral">🎙️</div>
+      <h3>Captura de entrevista</h3>
+      <p>Guion en vivo capa por capa, grabación de audio, y registro de verbatims, señales por hipótesis e intensidad del dolor. Exporta audio + JSON para la IA.</p>
+      <span class="go">Abrir app →</span>
+    </a>
+
+    <a class="tool teal" href="encuesta-estudiantes.html">
+      <span class="badge">Escala</span>
+      <div class="ic coral">🎒</div>
+      <h3>Encuesta · Estudiantes</h3>
+      <p>Versión rápida del dolor para llegar a 50–100+ estudiantes. Cuantifica lo que las entrevistas revelan en cualidad. 2–3 min.</p>
+      <span class="go" style="color:var(--coral)">Abrir encuesta →</span>
+    </a>
+
+    <a class="tool teal" href="encuesta-padres.html">
+      <span class="badge">Escala</span>
+      <div class="ic teal">👨‍👩‍👧</div>
+      <h3>Encuesta · Padres</h3>
+      <p>Valida el "efecto dominó" de la visión: qué les angustia, qué han intentado o pagado, cuánto confían en el sistema actual. 3 min.</p>
+      <span class="go">Abrir encuesta →</span>
+    </a>
+
+    <a class="tool amber" href="encuesta-orientadores.html">
+      <span class="badge">Escala</span>
+      <div class="ic amber">🎓</div>
+      <h3>Encuesta · Orientadores</h3>
+      <p>Valida el dolor institucional y abre el canal colegio. Qué ven ellos que los estudiantes no dicen. 3 min.</p>
+      <span class="go">Abrir encuesta →</span>
+    </a>
+
+    <a class="tool" href="presentacion-colegio.html">
+      <span class="badge">Para presentar</span>
+      <div class="ic ink">📊</div>
+      <h3>Presentación al colegio</h3>
+      <p>13 slides para conseguir la aprobación: qué pedimos, cómo cuidamos a los menores, y la lógica de cada pregunta.</p>
+      <span class="go">Abrir presentación →</span>
+    </a>
+
+    <a class="tool" href="analisis-ia.html">
+      <span class="badge">IA</span>
+      <div class="ic ink">🤖</div>
+      <h3>Análisis con IA</h3>
+      <p>El prompt y el flujo para que la IA transcriba los audios, cruce las encuestas y entregue el veredicto contra las 6 hipótesis.</p>
+      <span class="go">Ver guía de análisis →</span>
+    </a>
+  </div>
+
+  <!-- DOCUMENTOS -->
+  <div class="section-label">Documentos de respaldo</div>
+  <div class="docs">
+    <a class="doc" href="VALIDACION.md"><span class="di">📄</span><div><b>VALIDACION.md</b><span>Estrategia completa</span></div></a>
+    <a class="doc" href="HOJA_CAMPO_VALIDACION.md"><span class="di">📋</span><div><b>Hoja de campo</b><span>Versión imprimible</span></div></a>
+    <a class="doc" href="CONSENTIMIENTO_PADRES.md"><span class="di">✍️</span><div><b>Consentimiento</b><span>Para las familias</span></div></a>
+    <a class="doc" href="PRIMER_CONTACTO_COLEGIO.md"><span class="di">✉️</span><div><b>Primer contacto</b><span>Email / WhatsApp / guion</span></div></a>
+    <a class="doc" href="VISION.md"><span class="di">🧭</span><div><b>VISION.md</b><span>El norte de Nudo</span></div></a>
+  </div>
+
+  <footer>
+    <b>Cómo se conecta todo:</b> las entrevistas dan profundidad (el <i>por qué</i>), las encuestas dan escala (el <i>cuántos</i>), y la IA cruza ambas contra las 6 hipótesis de la visión para darte un veredicto honesto: 🟢 el dolor es real, 🟡 es tibio, o 🔴 hay que replantear.<br><br>
+    <b>Equipo Nudo</b> · Santiago · Marta · Antonio · Nicolás · Bogotá 2026 · alohanudo@gmail.com
+  </footer>
+</div>
+</body>
+</html>

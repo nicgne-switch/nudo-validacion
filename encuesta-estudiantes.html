@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nudo · ¿Cómo vives lo de elegir qué estudiar?</title>
+<link rel="stylesheet" href="encuesta-styles.css">
+</head>
+<body>
+<div id="topbar"><div class="bar"><div id="prog"></div></div><span id="count"></span></div>
+
+<div class="wrap">
+  <div class="brand" style="margin-top:8px"><span class="knot">∞</span> <span id="s-title"></span></div>
+  <div id="s-sub"></div>
+
+  <!-- INTRO -->
+  <section id="intro">
+    <h1 id="i-title"></h1>
+    <div id="i-body"></div>
+    <span class="itime">⏱ <span id="i-time"></span></span>
+    <div class="trust">
+      <b>Esto no es una prueba.</b> No hay respuestas correctas. Es <b>anónimo</b> — no te pedimos tu nombre.
+      Nadie de tu colegio ni tus papás verá tus respuestas individuales. Mientras más sincero/a, mejor. 🤝
+    </div>
+    <button class="btn accent big" id="btnStart">Empezar →</button>
+  </section>
+
+  <!-- SURVEY -->
+  <section id="survey" style="display:none"></section>
+
+  <!-- DONE -->
+  <section id="done">
+    <div class="big-emoji">🪢</div>
+    <h2>¡Listo! Gracias 💛</h2>
+    <p>Tus respuestas nos ayudan a entender de verdad cómo viven los estudiantes esta decisión. Eso es justo lo que queríamos.</p>
+    <div class="actions">
+      <button class="btn accent big" onclick="newResponse()">Responder de nuevo</button>
+      <button class="btn ghost" onclick="exportAll()">⬇ Exportar respuestas de este dispositivo</button>
+    </div>
+    <div class="tiny">Si estás llenando esto en un computador compartido (modo kiosko), usa "Responder de nuevo" para el siguiente estudiante y al final exporta todo junto.</div>
+  </section>
+</div>
+
+<script>
+window.NUDO_SURVEY = {
+  id: "estudiantes",
+  title: "Nudo",
+  subtitle: "Encuesta a estudiantes",
+  accent: "#ff6b5e",
+  intro: {
+    title: "¿Cómo vives lo de<br>elegir qué estudiar?",
+    body: "Queremos entender de verdad cómo se siente esto para ti — sin juzgar, sin venderte nada. Son unas pocas preguntas rápidas.",
+    time: "2–3 minutos"
+  },
+  questions: [
+    { id:"grado", type:"single", context:"Para ubicarnos",
+      title:"¿En qué grado estás?",
+      options:["8°","9°","10°","11°"] },
+
+    { id:"claridad", type:"scale", context:"Tu decisión",
+      title:"Hoy, ¿qué tan claro tienes lo que vas a estudiar o hacer después del colegio?",
+      min:1,max:5, minLabel:"Ni idea", maxLabel:"Clarísimo" },
+
+    { id:"confusion_reciente", type:"single", context:"Lo que has vivido",
+      title:"En los últimos meses, ¿te has sentido perdido/a o confundido/a con este tema?",
+      help:"Sé honesto/a — confundirse es súper normal.",
+      options:["Sí, bastante seguido","Algunas veces","Casi nunca","Nunca, lo tengo claro"] },
+
+    { id:"presion", type:"scale", context:"La gente alrededor",
+      title:"¿Qué tanta presión sientes por tener que decidir esto?",
+      min:1,max:5, minLabel:"Cero presión", maxLabel:"Mucha presión" },
+
+    { id:"consejos", type:"single", context:"La gente alrededor",
+      title:"Las personas que te aconsejan (papás, profes, amigos)… ¿te dicen cosas que coinciden o que se contradicen?",
+      options:["Se contradicen bastante","A veces sí, a veces no","Casi siempre coinciden","Nadie me aconseja realmente"] },
+
+    { id:"intentos", type:"multi", context:"Lo que ya intentaste",
+      title:"¿Qué has hecho para tratar de aclararte? Marca todo lo que aplique.",
+      help:"Incluso lo que no te sirvió cuenta.",
+      options:[
+        "Hice un test vocacional",
+        "Busqué en internet / YouTube / TikTok",
+        "Hablé con alguien que trabaja en eso",
+        "Hablé con el orientador del colegio",
+        "Probé/hice algo de esa área (un proyecto, curso, práctica)",
+        "Nada todavía"
+      ]},
+
+    { id:"test_util", type:"single", context:"Lo que ya intentaste",
+      title:"Si hiciste algún test vocacional, ¿qué tan útil te resultó?",
+      optional:true,
+      options:[
+        "Me ayudó bastante",
+        "Estuvo más o menos",
+        "No me dijo nada que no supiera",
+        "No he hecho ninguno"
+      ]},
+
+    { id:"conoce_profesional", type:"single", context:"Conexiones reales",
+      title:"¿Conoces de cerca a alguien que trabaje en lo que te llama la atención?",
+      options:[
+        "Sí, y he hablado con esa persona",
+        "Sí, pero no he hablado en serio con ella",
+        "No conozco a nadie",
+        "Aún no sé qué me llama la atención"
+      ]},
+
+    { id:"descubrir", type:"single", context:"Cómo te conoces",
+      title:"¿Cómo sueles darte cuenta de que algo te gusta de verdad?",
+      options:[
+        "Cuando lo hago / lo pruebo y me engancho",
+        "Cuando me va bien en eso",
+        "Cuando me lo dicen los demás",
+        "La verdad no sé cómo me doy cuenta"
+      ]},
+
+    { id:"miedo", type:"scale", context:"El costo",
+      title:"¿Qué tanto te preocupa elegir mal y 'perder años'?",
+      min:1,max:5, minLabel:"No me preocupa", maxLabel:"Me preocupa mucho" },
+
+    { id:"costo", type:"single", context:"El costo",
+      title:"¿Este tema te ha quitado tiempo, sueño o tranquilidad?",
+      options:[
+        "Sí, bastante",
+        "Un poco",
+        "Casi nada",
+        "Para nada"
+      ]},
+
+    { id:"una_cosa", type:"text", context:"En tus palabras",
+      title:"Si pudieras resolver UNA sola cosa de todo este tema, ¿cuál sería?",
+      placeholder:"Escribe lo primero que se te venga…", optional:true },
+
+    { id:"que_necesita", type:"text", context:"En tus palabras",
+      title:"¿Qué crees que te ayudaría de verdad a decidir con más tranquilidad?",
+      placeholder:"No hay respuesta correcta…", optional:true }
+  ]
+};
+</script>
+<script src="encuesta-engine.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nudo · Análisis con IA</title>
+<style>
+  :root{--ink:#2a2438;--ink-soft:#5b5470;--cream:#fbf7f0;--cream-2:#f4ece0;
+    --coral:#ff6b5e;--coral-soft:#ffd9d4;--teal:#2f9e8f;--teal-soft:#cdeae5;--amber:#f4a23b;--line:#e7ddcd;
+    --shadow:0 18px 44px -26px rgba(42,36,56,.45)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+    background:radial-gradient(120% 100% at 80% 0%, #fff, var(--cream) 50%, var(--cream-2));color:var(--ink);min-height:100vh}
+  .wrap{max-width:760px;margin:0 auto;padding:40px 22px 80px}
+  a.back{font-size:.85rem;color:var(--ink-soft);text-decoration:none;font-weight:600}
+  .brand{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.2rem;margin:14px 0 24px}
+  .knot{width:28px;height:28px;border-radius:50%;background:var(--coral);display:grid;place-items:center;color:#fff;font-size:.9rem}
+  h1{font-size:clamp(1.8rem,4.5vw,2.6rem);font-weight:800;letter-spacing:-.02em;line-height:1.08;margin-bottom:12px}
+  .lead{font-size:1.1rem;color:var(--ink-soft);line-height:1.55;margin-bottom:34px;max-width:60ch}
+  h2{font-size:1.3rem;font-weight:800;margin:36px 0 14px;display:flex;align-items:center;gap:.5rem}
+  .step-n{width:30px;height:30px;border-radius:9px;background:var(--coral);color:#fff;display:grid;place-items:center;font-size:.95rem}
+  p{font-size:1rem;line-height:1.6;color:var(--ink-soft);max-width:62ch;margin-bottom:12px}
+  ul{margin:0 0 14px 0;padding-left:0;list-style:none}
+  li{font-size:1rem;line-height:1.55;color:var(--ink);padding:6px 0 6px 26px;position:relative}
+  li::before{content:"›";position:absolute;left:6px;color:var(--coral);font-weight:800}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}
+  .promptbox{background:#1f1b2b;color:#e8e4f0;border-radius:16px;padding:0;overflow:hidden;margin:14px 0 8px;box-shadow:var(--shadow)}
+  .promptbox .ph{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;background:#2a2438;font-size:.8rem;font-weight:700;letter-spacing:.05em}
+  .promptbox pre{padding:18px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;line-height:1.6;white-space:pre-wrap;overflow:auto;max-height:460px}
+  .copy{background:var(--coral);color:#fff;border:none;border-radius:8px;padding:6px 14px;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer}
+  .copy:active{transform:scale(.96)}
+  .tip{background:var(--teal-soft);border:1px solid #aeded6;border-radius:13px;padding:14px 16px;font-size:.92rem;color:#1f6a5f;line-height:1.5;margin:10px 0}
+  .tip b{color:#155}
+  .file-pill{display:inline-flex;align-items:center;gap:.4rem;background:var(--cream-2);border-radius:8px;padding:3px 9px;font-size:.82rem;font-weight:700;font-family:ui-monospace,monospace;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">‹ Volver al sistema</a>
+  <div class="brand"><span class="knot">∞</span> Nudo · Análisis con IA</div>
+
+  <h1>Convierte las respuestas<br>en un veredicto honesto.</h1>
+  <p class="lead">Recogiste audios, JSONs de entrevistas y respuestas de encuestas. Ahora la IA los cruza contra las 6 hipótesis de la visión y te dice, sin maquillaje, si el dolor es real.</p>
+
+  <h2><span class="step-n">1</span> Junta el material</h2>
+  <div class="card">
+    <p>De cada herramienta sale un archivo. Reúnelos en una carpeta:</p>
+    <ul>
+      <li><span class="file-pill">nudo-audio-EST-01.webm</span> + <span class="file-pill">nudo-entrevista-EST-01.json</span> — por cada entrevista</li>
+      <li><span class="file-pill">nudo-estudiantes-TODAS-N.json</span> — todas las encuestas de estudiantes</li>
+      <li><span class="file-pill">nudo-padres-TODAS-N.json</span> — todas las de padres</li>
+      <li><span class="file-pill">nudo-orientadores-TODAS-N.json</span> — todas las de orientadores</li>
+    </ul>
+    <div class="tip">💡 En las encuestas, usa el botón <b>"Exportar respuestas de este dispositivo"</b> en la pantalla final para bajar todas juntas en un solo JSON.</div>
+  </div>
+
+  <h2><span class="step-n">2</span> Transcribe los audios</h2>
+  <div class="card">
+    <p>Sube cada audio a una IA que transcriba (Claude, Whisper, o el transcriptor que uses) y pídele la transcripción con marcas de tiempo. Guarda cada transcripción junto a su JSON.</p>
+    <div class="tip">🔒 <b>Privacidad:</b> son menores de edad. Usa una cuenta privada, no entrenes modelos con estos datos, y borra los audios cuando termine el análisis. Coherente con el principio #5 de la visión.</div>
+  </div>
+
+  <h2><span class="step-n">3</span> Pega este prompt + tu material</h2>
+  <p>Dale a la IA el prompt de abajo, y adjunta las transcripciones + los JSON de entrevistas y encuestas.</p>
+
+  <div class="promptbox">
+    <div class="ph"><span>PROMPT DE ANÁLISIS — pégalo en tu IA</span><button class="copy" onclick="copyPrompt()">📋 Copiar</button></div>
+    <pre id="prompt">Eres un analista de investigación de usuarios entrenado en el método "The Mom Test".
+Estoy validando un proyecto llamado Nudo: acompañamiento vocacional para estudiantes de
+8° a 11° en Bogotá. NO quiero que me digas lo que quiero oír — quiero la verdad cruda.
+Tu sesgo debe ser hacia REFUTAR mis hipótesis, no confirmarlas.
+
+Te adjunto:
+- Transcripciones de N entrevistas presenciales (+ su JSON con verbatims y señales que tagueó el entrevistador).
+- Respuestas de encuestas a estudiantes, padres y orientadores (JSON).
+
+LAS 6 HIPÓTESIS A EVALUAR (de la visión de Nudo):
+H1 — El estudiante siente confusión REAL sobre qué estudiar.
+H2 — Tiene varios adultos diciéndole cosas distintas, y eso lo presiona.
+H3 — Los tests/charlas/orientadores actuales NO le sirvieron.
+H4 — No conoce de cerca a profesionales de las carreras que considera.
+H5 — Aprende mejor de sí mismo HACIENDO que RESPONDIENDO.
+H6 — Le da miedo elegir mal y "perder años".
+
+REGLAS DE ANÁLISIS (críticas):
+1. Distingue SIEMPRE entre lo que la persona DICE y lo que ha HECHO. Las acciones
+   pasadas valen 10x más que las opiniones o intenciones futuras.
+2. Ignora los cumplidos ("qué buena idea", "sí me serviría"). No son datos.
+3. Un dolor solo es "real" si la persona (a) narró un momento concreto del pasado y/o
+   (b) ya intentó algo por su cuenta. Si nunca hizo nada, el dolor es latente, no activo.
+4. Marca explícitamente cuándo los datos CONTRADICEN una hipótesis. Eso es lo más valioso.
+5. No infles. Si la muestra es pequeña o ambigua, dilo.
+
+ENTREGA TU ANÁLISIS ASÍ:
+
+A) VEREDICTO GLOBAL — 🟢 dolor real / 🟡 dolor tibio / 🔴 replantear. Una frase que lo justifique.
+
+B) TABLA POR HIPÓTESIS — para H1 a H6:
+   | Hipótesis | Evidencia a favor | Evidencia en contra | Veredicto (confirma/ambiguo/rota) | Fuerza (acciones vs. solo palabras) |
+
+C) PATRONES DE VERBATIM — frases textuales que se repiten entre personas que no se conocen.
+   Cítalas literales. Son la mejor señal de un dolor compartido.
+
+D) ACCIONES REALES vs. QUEJAS — lista qué han HECHO concretamente los estudiantes para
+   resolver esto. Separa de lo que solo dicen que les pasa.
+
+E) CONTRASTE ENTRE PÚBLICOS — ¿coinciden estudiantes, padres y orientadores sobre dónde
+   está el dolor? ¿Dónde se contradicen? (Ojo: el padre y el orientador NO son el usuario;
+   úsalos como contexto, no como verdad sobre el estudiante.)
+
+F) SORPRESAS — qué encontraste que yo NO esperaba o que rompe mi tesis.
+
+G) RECOMENDACIÓN — ¿seguir a validar la solución (ronda 2), reformular el segmento/dolor,
+   o parar? Y la siguiente pregunta de investigación que deberíamos responder.
+
+Sé concreto, cita verbatims, y prioriza honestidad sobre amabilidad.</pre>
+  </div>
+
+  <h2><span class="step-n">4</span> Lee el veredicto contra tus umbrales</h2>
+  <div class="card">
+    <p>La IA te dará 🟢/🟡/🔴. Contrástalo con los umbrales que ya definiste en la estrategia:</p>
+    <ul>
+      <li><b>🟢 Verde</b> — ≥7/10 narran un momento real de confusión y ≥5/10 ya intentaron algo sin éxito → seguir a ronda 2.</li>
+      <li><b>🟡 Amarillo</b> — el dolor aparece pero nadie ha actuado → entender por qué antes de avanzar.</li>
+      <li><b>🔴 Rojo</b> — ≥6/10 ya tienen claro y no les angustia → replantear con orgullo (cambiar de opinión es éxito, principio #6).</li>
+    </ul>
+    <div class="tip">⚖️ La IA <b>acelera</b> el análisis, no decide por ti. Lee tú las transcripciones también — la corazonada del fundador que escuchó las entrevistas vale.</div>
+  </div>
+
+  <p style="margin-top:30px;font-size:.9rem">Equipo Nudo · Bogotá 2026 · <a href="index.html" style="color:var(--coral);font-weight:700;text-decoration:none">Volver al sistema →</a></p>
+</div>
+
+<script>
+function copyPrompt(){
+  const t=document.getElementById('prompt').textContent;
+  navigator.clipboard.writeText(t).then(()=>{
+    const b=document.querySelector('.copy');const o=b.textContent;b.textContent='✓ Copiado';setTimeout(()=>b.textContent=o,1600);
+  });
+}
+</script>
+</body>
+</html>
